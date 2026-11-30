@@ -25,10 +25,11 @@ if (
   data.posts.length > 4 ||
   !data.posts.every(
     (p) => typeof p === "string" && p.startsWith("https://x.com/"),
-  )
+  ) ||
+  new Set(data.posts).size !== data.posts.length
 ) {
   throw new Error(
-    "Invalid POSTS.json: expected a 'posts' array of 1 to 4 https://x.com/ addresses",
+    "Invalid POSTS.json: expected a 'posts' array of 1 to 4 distinct https://x.com/ addresses",
   );
 }
 
